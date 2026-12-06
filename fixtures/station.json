@@ -1,0 +1,170 @@
+{
+  "parameters": {
+    "pads": {
+      "legacy": {
+        "low": 0,
+        "high": 2,
+        "releaseProof": true
+      },
+      "new": {
+        "levels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "backup": {
+        "one": 1,
+        "allows": [
+          "pause",
+          "reset"
+        ]
+      }
+    },
+    "state": {
+      "existing": "f12",
+      "grip": true,
+      "heldSince": 5,
+      "expectedReady": 31
+    },
+    "turnover": {
+      "at": 10,
+      "oldReleaseBy": 27,
+      "resetDuration": 9,
+      "newJobLatest": 50
+    },
+    "grip": {
+      "permittedResetAngle": [
+        10,
+        16
+      ],
+      "lastRead": 13
+    },
+    "handoff": {
+      "at": 10,
+      "lastManualHold": 21,
+      "existingLatest": 33,
+      "nextPreferredAt": 24,
+      "nextLatest": 50,
+      "resetAndConfirm": 11,
+      "releaseWaitUntil": 27
+    }
+  },
+  "devices": [
+    [
+      "legacy",
+      "line",
+      7
+    ],
+    [
+      "new-pad",
+      "binary",
+      13
+    ],
+    [
+      "sensors",
+      "udp",
+      5
+    ],
+    [
+      "check",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      5,
+      "legacy",
+      "switch",
+      {
+        "pad": "L",
+        "boot": 7,
+        "level": 2,
+        "edge": "rise",
+        "deviceAt": 5
+      }
+    ],
+    [
+      8,
+      "sensors",
+      "posture",
+      {
+        "bench": "B",
+        "material": "f12",
+        "angle": 13,
+        "grip": true,
+        "stable": true
+      }
+    ],
+    [
+      11,
+      "new-pad",
+      "mapping",
+      {
+        "controller": "N",
+        "revision": "r3",
+        "received": true,
+        "applied": false
+      }
+    ],
+    [
+      16,
+      "legacy",
+      "switch",
+      {
+        "pad": "L",
+        "boot": 7,
+        "level": 2,
+        "edge": "steady",
+        "deviceAt": 16
+      }
+    ],
+    [
+      20,
+      "check",
+      "task",
+      {
+        "material": "f12",
+        "issued": "x3",
+        "action": "pause",
+        "operatorSeen": false
+      }
+    ],
+    [
+      22,
+      "sensors",
+      "posture",
+      {
+        "bench": "B",
+        "material": "f12",
+        "angle": 13,
+        "grip": true,
+        "stable": true
+      }
+    ],
+    [
+      27,
+      "legacy",
+      "switch",
+      {
+        "pad": "L",
+        "boot": 7,
+        "level": 0,
+        "edge": "fall",
+        "deviceAt": 27
+      }
+    ],
+    [
+      31,
+      "new-pad",
+      "mapping",
+      {
+        "controller": "N",
+        "revision": "r3",
+        "received": true,
+        "applied": true
+      }
+    ]
+  ]
+}
